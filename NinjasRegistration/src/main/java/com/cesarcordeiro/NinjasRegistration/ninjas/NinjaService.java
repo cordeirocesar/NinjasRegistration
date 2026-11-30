@@ -30,6 +30,15 @@ public class NinjaService {
         return ninjaById.orElse(null);
     }
 
+    //Update Ninja
+    public NinjaModel updateNinjaById(Long id, NinjaModel updatedNinja) {
+        if (ninjaRepository.existsById(id)) {
+            updatedNinja.setId(id);
+            return ninjaRepository.save(updatedNinja);
+        }
+        return null;
+    }
+
     //Delete Ninja necessary to be VOID method
     public void deleteNinjaById(Long id) {
          ninjaRepository.deleteById(id);

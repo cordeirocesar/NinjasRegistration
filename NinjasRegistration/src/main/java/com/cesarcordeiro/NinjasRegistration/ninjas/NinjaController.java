@@ -39,9 +39,9 @@ public class NinjaController {
     }
 
     // Update Ninja Information (Update)
-    @PutMapping("/update")
-    public String updateNinjaById() {
-        return "Update Ninja by ID";
+    @PutMapping("/update/{id}")
+    public NinjaModel updateNinjaById(@PathVariable Long id, @RequestBody NinjaModel updatedNinja) {
+        return ninjaService.updateNinjaById(id, updatedNinja);
     }
 
     // Delete Ninja (Delete)
