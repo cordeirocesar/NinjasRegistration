@@ -30,4 +30,13 @@ public class MissionsService {
 
         return missionById.orElse(null);
     }
+
+    // Update mission
+    public MissionsModel updateMissionById(Long id, MissionsModel updatedMission) {
+        if (missionsRepository.existsById(id)) {
+            updatedMission.setId(id);
+            return missionsRepository.save(updatedMission);
+        }
+        return null;
+    }
 }
