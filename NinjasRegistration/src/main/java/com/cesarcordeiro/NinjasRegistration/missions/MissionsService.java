@@ -39,4 +39,10 @@ public class MissionsService {
         }
         return null;
     }
+
+    // Delete mission
+    public void deleteMissionById(Long id) {
+        missionsRepository.deleteById(id);
+    }
+
 }
