@@ -36,8 +36,8 @@ public class MissionsController {
     }
 
     // DELETE: Deletes an existing mission
-    @DeleteMapping("/delete")
-    public String deleteMission() {
-        return "Mission deleted successfully!";
+    @DeleteMapping("/delete/{id}")
+    public void deleteMission(@PathVariable Long id) {
+        missionsService.deleteMissionById(id);
     }
 }
