@@ -2,6 +2,8 @@ package com.cesarcordeiro.NinjasRegistration.missions;
 
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class MissionsService {
 
@@ -13,5 +15,10 @@ public class MissionsService {
 
     public MissionsModel createMission(MissionsModel missionsModel) {
         return missionsRepository.save(missionsModel);
+    }
+
+    // List all missions
+    public List<MissionsModel> getAllMissions() {
+        return missionsRepository.findAll();
     }
 }
