@@ -21,6 +21,12 @@ public class MissionsController {
         return missionsService.getAllMissions();
     }
 
+    // GET: Retrieves a mission by ID
+    @GetMapping("/{id}")
+    public MissionsModel getMissionById(@PathVariable Long id) {
+        return missionsService.getMissionById(id);
+    }
+
     // POST: Creates a new mission
     @PostMapping("/create")
     public MissionsModel createMission(@RequestBody MissionsModel missionsModel) {
