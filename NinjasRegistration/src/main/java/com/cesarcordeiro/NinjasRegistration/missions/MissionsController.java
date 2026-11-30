@@ -28,9 +28,11 @@ public class MissionsController {
     }
 
     // PUT: Updates an existing mission
-    @PutMapping("/update")
-    public String updateMission() {
-        return "Mission updated successfully!";
+    @PutMapping("/update/{id}")
+    public MissionsModel updateMission(
+            @PathVariable Long id,
+            @RequestBody MissionsModel updatedMission) {
+        return missionsService.updateMissionById(id, updatedMission);
     }
 
     // DELETE: Deletes an existing mission
