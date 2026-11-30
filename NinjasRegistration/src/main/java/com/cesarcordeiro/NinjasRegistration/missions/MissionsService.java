@@ -3,6 +3,7 @@ package com.cesarcordeiro.NinjasRegistration.missions;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class MissionsService {
@@ -20,5 +21,13 @@ public class MissionsService {
     // List all missions
     public List<MissionsModel> getAllMissions() {
         return missionsRepository.findAll();
+    }
+
+    // Get mission by ID
+    public MissionsModel getMissionById(Long id) {
+        Optional<MissionsModel> missionById =
+                missionsRepository.findById(id);
+
+        return missionById.orElse(null);
     }
 }
