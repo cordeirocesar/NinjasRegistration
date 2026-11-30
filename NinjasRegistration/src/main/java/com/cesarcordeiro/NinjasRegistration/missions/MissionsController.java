@@ -3,8 +3,15 @@ package com.cesarcordeiro.NinjasRegistration.missions;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("missions")
+@RequestMapping("/missions")
 public class MissionsController {
+
+    private MissionsService missionsService;
+
+
+    public MissionsController(MissionsService missionsService) {
+        this.missionsService = missionsService;
+    }
 
     // GET: Retrieves data (list or search missions)
     @GetMapping("/list")
