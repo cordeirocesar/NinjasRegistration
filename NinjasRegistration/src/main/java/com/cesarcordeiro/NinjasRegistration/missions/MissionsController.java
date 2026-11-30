@@ -2,6 +2,8 @@ package com.cesarcordeiro.NinjasRegistration.missions;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/missions")
 public class MissionsController {
@@ -15,8 +17,8 @@ public class MissionsController {
 
     // GET: Retrieves data (list or search missions)
     @GetMapping("/list")
-    public String listMissions() {
-        return "Missions listed successfully!";
+    public List<MissionsModel> listMissions() {
+        return missionsService.getAllMissions();
     }
 
     // POST: Creates a new mission
