@@ -30,5 +30,10 @@ public class NinjaService {
         return ninjaById.orElse(null);
     }
 
+    //Delete Ninja necessary to be VOID method
+    public void deleteNinjaById(Long id) {
+         ninjaRepository.deleteById(id);
+    }
+
 
 }
