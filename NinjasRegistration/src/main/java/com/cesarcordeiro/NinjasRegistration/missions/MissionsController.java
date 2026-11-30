@@ -23,8 +23,8 @@ public class MissionsController {
 
     // POST: Creates a new mission
     @PostMapping("/create")
-    public String createMission() {
-        return "Mission created successfully!";
+    public MissionsModel createMission(@RequestBody MissionsModel missionsModel) {
+        return missionsService.createMission(missionsModel);
     }
 
     // PUT: Updates an existing mission
