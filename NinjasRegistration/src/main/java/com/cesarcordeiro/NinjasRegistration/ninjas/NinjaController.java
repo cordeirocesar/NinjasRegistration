@@ -28,19 +28,19 @@ public class NinjaController {
 
     // Get All Ninjas (Read)
     @GetMapping("/list")
-    public List<NinjaModel> getAllNinjas() {
+    public List<NinjaDTO> getAllNinjas() {
         return ninjaService.getAllNinjas();
     }
 
     // Get Ninja by ID (Read)
     @GetMapping("/list/{id}")
-    public NinjaModel getAllById(@PathVariable Long id) {
+    public NinjaDTO getAllById(@PathVariable Long id) {
         return ninjaService.getAllById(id);
     }
 
     // Update Ninja Information (Update)
     @PutMapping("/update/{id}")
-    public NinjaModel updateNinjaById(@PathVariable Long id, @RequestBody NinjaModel updatedNinja) {
+    public NinjaDTO updateNinjaById(@PathVariable Long id, @RequestBody NinjaDTO updatedNinja) {
         return ninjaService.updateNinjaById(id, updatedNinja);
     }
 
