@@ -1,6 +1,8 @@
 package com.cesarcordeiro.NinjasRegistration.ninjas;
 
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,32 +24,52 @@ public class NinjaController {
 
     // Add Ninja (Create)
     @PostMapping("/create")
-    public NinjaDTO createNinja(@RequestBody NinjaDTO ninja) {
-        return ninjaService.createNinja(ninja);
+    public ResponseEntity<String> createNinja(@RequestBody NinjaDTO ninja) {
+        NinjaDTO newNinja = ninjaService.createNinja(ninja);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Ninja successfully created: " + newNinja.getName());
+
     }
 
     // Get All Ninjas (Read)
     @GetMapping("/list")
-    public List<NinjaDTO> getAllNinjas() {
-        return ninjaService.getAllNinjas();
+    public ResponseEntity<List<NinjaDTO>> getAllNinjas() {
+        List<NinjaDTO> ninjas = ninjaService.getAllNinjas();
+        return ResponseEntity.ok(ninjas);
     }
 
     // Get Ninja by ID (Read)
     @GetMapping("/list/{id}")
-    public NinjaDTO getAllById(@PathVariable Long id) {
-        return ninjaService.getAllById(id);
+    public ResponseEntity<?> getAllById(@PathVariable Long id) {
+        NinjaDTO ninja = ninjaService.getAllById(id);
+
+        if (ninja != null) {
+            return ResponseEntity.ok(ninja);
+        } else  {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Ninja " + id + " not found");
+        }
     }
 
     // Update Ninja Information (Update)
     @PutMapping("/update/{id}")
-    public NinjaDTO updateNinjaById(@PathVariable Long id, @RequestBody NinjaDTO updatedNinja) {
-        return ninjaService.updateNinjaById(id, updatedNinja);
+    public ResponseEntity<?> updateNinjaById(@PathVariable Long id, @RequestBody NinjaDTO updatedNinja) {
+        NinjaDTO ninja = ninjaService.updateNinjaById(id, updatedNinja);
+        if(ninja != null) {
+            return ResponseEntity.ok(ninja);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Ninja " + id + " not found");
+        }
     }
 
     // Delete Ninja (Delete)
     @DeleteMapping("/delete/{id}")
-    public void deleteNinjaById(@PathVariable Long id) {
-        ninjaService.deleteNinjaById(id);
+    public ResponseEntity<String> deleteNinjaById(@PathVariable Long id) {
+
+        if (ninjaService.getAllById(id) != null) {
+            ninjaService.deleteNinjaById(id);
+            return ResponseEntity.ok("Ninja with ID " + id + " deleted successfully");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Ninja with ID " + id + " not found");
+        }
     }
 
 
