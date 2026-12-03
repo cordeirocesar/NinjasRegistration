@@ -12,6 +12,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
+@ToString(exclude = "mission")
 public class NinjaModel{
 
     @Id
